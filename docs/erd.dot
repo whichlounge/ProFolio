@@ -1,0 +1,64 @@
+digraph ERD {
+  graph [rankdir=LR, fontname="Helvetica", bgcolor="white", pad=0.4, nodesep=0.6, ranksep=1.1, label="ProFolio - Final ERD (MongoDB via Prisma)", labelloc=t, fontsize=20];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, color="#555555"];
+
+  User [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#6854d9" colspan="2"><font color="white"><b>User</b></font></td></tr>
+    <tr><td port="id" align="left"><b>id</b> PK</td><td align="left">ObjectId</td></tr>
+    <tr><td align="left">name</td><td align="left">String</td></tr>
+    <tr><td align="left">email UK</td><td align="left">String</td></tr>
+    <tr><td align="left">passwordHash</td><td align="left">String? (bcrypt)</td></tr>
+    <tr><td align="left">image</td><td align="left">String?</td></tr>
+    <tr><td align="left">role</td><td align="left">USER | RECRUITER | ADMIN</td></tr>
+    <tr><td align="left">createdAt</td><td align="left">DateTime</td></tr></table>>];
+
+  Resume [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#6854d9" colspan="2"><font color="white"><b>Resume</b></font></td></tr>
+    <tr><td port="id" align="left"><b>id</b> PK</td><td align="left">ObjectId</td></tr>
+    <tr><td port="userId" align="left">userId FK</td><td align="left">ObjectId</td></tr>
+    <tr><td align="left">fullName, email, phone, address</td><td align="left">String</td></tr>
+    <tr><td align="left">jobTitle, summary</td><td align="left">String</td></tr>
+    <tr><td align="left">templateId</td><td align="left">String (Template.slug)</td></tr>
+    <tr><td align="left">profilePhoto</td><td align="left">String (data URL)</td></tr>
+    <tr><td align="left">isPublic</td><td align="left">Boolean</td></tr>
+    <tr><td align="left">education, experience, skills, projects</td><td align="left">String[]</td></tr>
+    <tr><td port="tagIds" align="left">tagIds FK[]</td><td align="left">ObjectId[]</td></tr>
+    <tr><td align="left">createdAt, updatedAt</td><td align="left">DateTime</td></tr></table>>];
+
+  Tag [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#6854d9" colspan="2"><font color="white"><b>Tag</b></font></td></tr>
+    <tr><td port="id" align="left"><b>id</b> PK</td><td align="left">ObjectId</td></tr>
+    <tr><td align="left">name UK</td><td align="left">String</td></tr>
+    <tr><td align="left">resumeIds FK[]</td><td align="left">ObjectId[]</td></tr></table>>];
+
+  Shortlist [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#d16c91" colspan="2"><font color="white"><b>Shortlist</b> (join)</font></td></tr>
+    <tr><td align="left"><b>id</b> PK</td><td align="left">ObjectId</td></tr>
+    <tr><td port="recruiterId" align="left">recruiterId FK</td><td align="left">ObjectId</td></tr>
+    <tr><td port="resumeId" align="left">resumeId FK</td><td align="left">ObjectId</td></tr>
+    <tr><td align="left">note</td><td align="left">String</td></tr>
+    <tr><td align="left">createdAt</td><td align="left">DateTime</td></tr>
+    <tr><td colspan="2" align="left">UK (recruiterId, resumeId)</td></tr></table>>];
+
+  Template [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#368878" colspan="2"><font color="white"><b>Template</b></font></td></tr>
+    <tr><td align="left"><b>id</b> PK</td><td align="left">ObjectId</td></tr>
+    <tr><td port="slug" align="left">slug UK</td><td align="left">String</td></tr>
+    <tr><td align="left">name, category, description</td><td align="left">String</td></tr>
+    <tr><td align="left">color, accent, layout</td><td align="left">String</td></tr>
+    <tr><td align="left">popular</td><td align="left">Boolean</td></tr></table>>];
+
+  ContactMessage [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#368878" colspan="2"><font color="white"><b>ContactMessage</b></font></td></tr>
+    <tr><td align="left"><b>id</b> PK</td><td align="left">ObjectId</td></tr>
+    <tr><td align="left">name, email, subject</td><td align="left">String</td></tr>
+    <tr><td align="left">message</td><td align="left">String</td></tr>
+    <tr><td align="left">createdAt</td><td align="left">DateTime</td></tr></table>>];
+
+  User:id -> Resume:userId [label="owns  1 : N", arrowhead=crow, arrowtail=tee, dir=both];
+  Resume:tagIds -> Tag:id [label="tagged  M : N", arrowhead=crow, arrowtail=crow, dir=both];
+  User:id -> Shortlist:recruiterId [label="recruiter shortlists  1 : N", arrowhead=crow, arrowtail=tee, dir=both];
+  Resume:id -> Shortlist:resumeId [label="1 : N", arrowhead=crow, arrowtail=tee, dir=both];
+  Resume:id -> Template:slug [label="uses (by slug)", style=dashed, arrowhead=tee];
+}
