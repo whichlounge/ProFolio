@@ -4,14 +4,14 @@
 
 | | |
 |---|---|
-| **Group number** | G<<GROUP_NO>> |
+| **Group number** | G 6 |
 | **Topic** | Resume builder (ProFolio) — Assignment 3 frontend turned full-stack |
-| **Members** | <<Member 1 name>> (<<roll 1>>) · <<Member 2 name>> (<<roll 2>>) · Ezzah Duaa (24i-2124) |
-| **Repository** | <<GitHub/GitLab link>> |
+| **Members** | Minhal Hassan (lead ) (24i 6109 )· Zuha Aman (24i-2103) · Ezzah Duaa (24i-2124) |
+| **Repository** | https://github.com/whichlounge/ProFolio |
 | **Video demo** | <<Google Drive link — Anyone with the link, Viewer>> |
-| **Live deployment** | Not claimed (or: <<Vercel link>>) |
+| **Live deployment** | Not claimed  |
 
-> Replace every `<<...>>` above before submitting.
+
 
 ## Features
 - **USER (job seeker):** register, log in/out, create / edit / delete / preview / print their own resumes, tag them, choose whether a resume is *visible to recruiters*, search / filter / sort on the dashboard, send a contact message.
@@ -110,8 +110,8 @@ Each one checks the session and role on the server (`requireUser` / `requireRecr
 ## Contribution table
 | Member | Built |
 |---|---|
-| <<Member 1>> (<<roll>>) | Prisma schema, seed script, ERD, `lib/prisma.ts`, admin dashboard |
-| <<Member 2>> (<<roll>>) | Auth.js config (`auth.ts`, `auth.config.ts`), register/login/logout, `lib/session.ts`, `proxy.ts`, authorisation, recruiter role |
+| Zuha Aman (24i2103) | Prisma schema, seed script, ERD, `lib/prisma.ts`, admin dashboard |
+| Minhal Hassan (24i 6109)| lead, mongodb integration ,Auth.js config (`auth.ts`, `auth.config.ts`), register/login/logout, `lib/session.ts`, `proxy.ts`, authorisation, recruiter role |
 | Ezzah Duaa (24i-2124) | API Route Handlers, Server Actions, dashboard/editor/preview pages, validation, README, Postman collection |
 
 ## Project structure
